@@ -1,21 +1,24 @@
-[tool.poetry]
+[project]
 name = "notification-client"
 version = "0.1.0"
 description = "My notification client"
-authors = ["Arnaud Morin <arnaud.morin@gmail.com>"]
-license = "Apache2"
+authors = [{ name = "Arnaud Morin", email = "arnaud.morin@gmail.com" }]
+license = "Apache-2.0"
 readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "requests>=2.32.3,<3",
+    "python-socketio>=5.11.4,<6",
+    "plyer>=2.1.0,<3",
+    "websocket-client>=1.8.0,<2",
+]
 
-[tool.poetry.dependencies]
-python = "^3.11"
-requests = "^2.32.3"
-python-socketio = "^5.11.4"
-plyer = "^2.1.0"
-websocket-client = "^1.8.0"
-
-[tool.poetry.scripts]
+[project.scripts]
 notification-client = "notification_client.main:main"
 
 [build-system]
-requires = ["poetry-core"]
-build-backend = "poetry.core.masonry.api"
+requires = ["uv_build>=0.11,<0.12"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-root = ""
